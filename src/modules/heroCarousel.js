@@ -34,7 +34,7 @@ const topicLabels = {
   depth: ['LLM · 생성형 AI', '강화학습', '이상탐지'],
 };
 
-const baseLearningUrl = 'https://yea-kasane-teto.github.io/AIN-sehyeon/?module=base';
+const baseLearningUrl = './base.html';
 const mathLearningUrl = 'https://yea-kasane-teto.github.io/AIN-sanghyo/?module=math';
 
 function escapeHtml(value) {
