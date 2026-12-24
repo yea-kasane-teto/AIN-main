@@ -34,9 +34,6 @@ const topicLabels = {
   depth: ['LLM · 생성형 AI', '강화학습', '이상탐지'],
 };
 
-const baseLearningUrl = 'https://yea-kasane-teto.github.io/AIN-sehyeon/?module=base';
-const mathLearningUrl = 'https://yea-kasane-teto.github.io/AIN-sanghyo/?module=math';
-
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;',
@@ -52,6 +49,7 @@ function createSlide(unit, index, total) {
   const slide = document.createElement('article');
   const number = escapeHtml(unit.number);
   const name = escapeHtml(unit.name);
+  const actionText = unit.id === 'base' ? '학습 로드맵 살펴보기' : `${name} 학습 시작하기`;
   const lessons = unit.lessons.slice(0, 3).map(escapeHtml);
 
   slide.className = `hero-slide hero-theme-${escapeHtml(unit.id)}`;
@@ -66,13 +64,9 @@ function createSlide(unit, index, total) {
       <div class="eyebrow"><span class="eyebrow-mark"></span> AI LEARNING AREA · ${number}</div>
       <h1 id="heroSlideTitle-${escapeHtml(unit.id)}">${name}</h1>
       <p class="hero-description">${escapeHtml(details.description || unit.description)}</p>
-      ${unit.id === 'ml'
-        ? `<a class="primary-button" href="https://yea-kasane-teto.github.io/AIN-sanghyo/?module=ml" aria-label="머신러닝 학습 페이지로 이동">머신러닝 학습 시작하기 <span aria-hidden="true">↗</span></a>`
-        : unit.id === 'math'
-        ? `<a class="primary-button" href="${mathLearningUrl}" aria-label="필수 수학 학습 페이지로 이동">필수 수학 학습 시작하기 <span aria-hidden="true">↗</span></a>`
-        : unit.id === 'base'
-          ? `<a class="primary-button" href="${baseLearningUrl}" aria-label="AI 기초 학습 페이지로 이동">학습 로드맵 살펴보기 <span aria-hidden="true">↗</span></a>`
-          : `<a class="primary-button" href="#roadmap" aria-label="학습 로드맵에서 ${name} 영역 살펴보기">로드맵에서 살펴보기 <span aria-hidden="true">↗</span></a>`}
+      ${unit.href
+        ? `<a class="primary-button" href="${escapeHtml(unit.href)}" aria-label="${name} 학습 페이지로 이동">${actionText} <span aria-hidden="true">↗</span></a>`
+        : `<a class="primary-button" href="#roadmap" aria-label="학습 로드맵에서 ${name} 영역 살펴보기">로드맵에서 살펴보기 <span aria-hidden="true">↗</span></a>`}
       <div class="hero-footnote"><span class="sparkle" aria-hidden="true">✳</span>${escapeHtml(details.footnote || unit.subtitle)}</div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -104,6 +98,7 @@ function initHeroCarousel() {
     const id = card.dataset.unitId;
     return {
       id,
+      href: card.getAttribute('href'),
       number: card.querySelector('.unit-number')?.textContent.trim() || '',
       name: card.querySelector('h3')?.textContent.trim() || '',
       description: card.querySelector('.unit-description')?.textContent.trim() || '',
