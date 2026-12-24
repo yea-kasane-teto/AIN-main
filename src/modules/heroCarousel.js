@@ -34,8 +34,6 @@ const topicLabels = {
   depth: ['LLM · 생성형 AI', '강화학습', '이상탐지'],
 };
 
-const baseLearningUrl = 'https://yea-kasane-teto.github.io/AIN-sehyeon/?module=base';
-
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;',
@@ -51,7 +49,6 @@ function createSlide(unit, index, total) {
   const slide = document.createElement('article');
   const number = escapeHtml(unit.number);
   const name = escapeHtml(unit.name);
-  const href = unit.href || (unit.id === 'base' ? baseLearningUrl : null);
   const actionText = unit.id === 'base' ? '학습 로드맵 살펴보기' : `${name} 학습 시작하기`;
   const lessons = unit.lessons.slice(0, 3).map(escapeHtml);
 
@@ -67,8 +64,8 @@ function createSlide(unit, index, total) {
       <div class="eyebrow"><span class="eyebrow-mark"></span> AI LEARNING AREA · ${number}</div>
       <h1 id="heroSlideTitle-${escapeHtml(unit.id)}">${name}</h1>
       <p class="hero-description">${escapeHtml(details.description || unit.description)}</p>
-      ${href
-        ? `<a class="primary-button" href="${escapeHtml(href)}" aria-label="${name} 학습 페이지로 이동">${actionText} <span aria-hidden="true">↗</span></a>`
+      ${unit.href
+        ? `<a class="primary-button" href="${escapeHtml(unit.href)}" aria-label="${name} 학습 페이지로 이동">${actionText} <span aria-hidden="true">↗</span></a>`
         : `<a class="primary-button" href="#roadmap" aria-label="학습 로드맵에서 ${name} 영역 살펴보기">로드맵에서 살펴보기 <span aria-hidden="true">↗</span></a>`}
       <div class="hero-footnote"><span class="sparkle" aria-hidden="true">✳</span>${escapeHtml(details.footnote || unit.subtitle)}</div>
     </div>
